@@ -3,7 +3,7 @@ let categoriaActiva = "Todas";
 let textoBusqueda = "";
 let ordenActivo = "destacados";
 
-async function cargarProductos() {
+/*async function cargarProductos() {
   try {
     const guardados = localStorage.getItem("productos_margarita");
     if (guardados) {
@@ -18,6 +18,24 @@ async function cargarProductos() {
     console.error("Error al cargar productos:", error);
     document.getElementById("grilla-productos").innerHTML =
       "<p>No se pudieron cargar los productos. Asegurate de abrir el proyecto con Live Server.</p>";
+  }
+}*/
+async function cargarProductos() {
+  try {
+    const { data, error } = await sb
+      .from("productos")
+      .select("*")
+      .order("id", { ascending: true });
+
+    if (error) throw error;
+
+    todosLosProductos = data || [];
+    renderizarFiltros();
+    renderizarProductos();
+  } catch (error) {
+    console.error("Error al cargar productos de Supabase:", error);
+    document.getElementById("grilla-productos").innerHTML =
+      "<p>No se pudieron cargar los productos desde la nube.</p>";
   }
 }
 
@@ -111,7 +129,7 @@ function renderizarProductos() {
 
 
 function agregarPorId(id) {
-  const producto = todosLosProductos.find((p) => p.id === id);
+  const producto = todosLosProductos.find((p) => string(p.id) === string(id));
   if (producto) {
     agregarAlCarrito(producto);
   }

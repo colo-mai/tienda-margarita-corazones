@@ -1,4 +1,3 @@
-const STORAGE_KEY = "productos_margarita";
 let productosAdmin = [];
 
 const formatoPrecio = (valor) =>
@@ -8,27 +7,53 @@ const formatoPrecio = (valor) =>
     maximumFractionDigits: 0,
   }).format(valor);
 
-async function inicializarAdmin() {
-  const guardados = localStorage.getItem(STORAGE_KEY);
+async function verificarSesion() {
+  const { data: { session } } = await sb.auth.getSession();
+  const loginCard = document.getElementById("login-card");
+  const adminContenido = document.getElementById("admin-contenido");
 
-  if (guardados) {
-    productosAdmin = JSON.parse(guardados);
+  if (session) {
+    loginCard.classList.add("oculto");
+    adminContenido.classList.remove("oculto");
+    await cargarProductosAdmin();
   } else {
-    try {
-      const resp = await fetch("data/productos.json");
-      productosAdmin = await resp.json();
-      guardarEnStorage();
-    } catch (error) {
-      console.error("Error al cargar productos.json:", error);
-      productosAdmin = [];
-    }
+    loginCard.classList.remove("oculto");
+    adminContenido.classList.add("oculto");
   }
-
-  renderizarLista();
 }
 
-function guardarEnStorage() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(productosAdmin));
+async function iniciarSesion(e) {
+  e.preventDefault();
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+  const errorEl = document.getElementById("login-error");
+  errorEl.textContent = "";
+
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    errorEl.textContent = "Email o contraseña incorrectos.";
+    return;
+  }
+  await verificarSesion();
+}
+
+async function cerrarSesion() {
+  await sb.auth.signOut();
+  await verificarSesion();
+}
+
+async function cargarProductosAdmin() {
+  const { data, error } = await sb
+    .from("productos")
+    .select("*")
+    .order("id", { ascending: true });
+
+  if (error) {
+    console.error("Error al cargar:", error);
+    return;
+  }
+  productosAdmin = data || [];
+  renderizarLista();
 }
 
 function renderizarLista() {
@@ -37,7 +62,7 @@ function renderizarLista() {
   cantidad.textContent = productosAdmin.length;
 
   if (productosAdmin.length === 0) {
-    lista.innerHTML = `<p class="carrito-vacio">No hay piezas cargadas.</p>`;
+    lista.innerHTML = `<p class="carrito-vacio">Todavía no hay piezas en Supabase.</p>`;
     return;
   }
 
@@ -60,12 +85,11 @@ function renderizarLista() {
     .join("");
 }
 
-function guardarProducto(e) {
+/*async function guardarProducto(e) {
   e.preventDefault();
-
   const id = document.getElementById("prod-id").value;
-  const nuevo = {
-    id: id || String(Date.now()),
+
+  const datos = {
     nombre: document.getElementById("prod-nombre").value.trim(),
     categoria: document.getElementById("prod-categoria").value.trim(),
     precio: Number(document.getElementById("prod-precio").value),
@@ -76,20 +100,90 @@ function guardarProducto(e) {
     imagen: document.getElementById("prod-imagen").value.trim(),
   };
 
+  let error;
   if (id) {
-    const idx = productosAdmin.findIndex((p) => p.id === id);
-    if (idx !== -1) productosAdmin[idx] = nuevo;
+    ({ error } = await sb.from("productos").update(datos).eq("id", id));
   } else {
-    productosAdmin.push(nuevo);
+    ({ error } = await sb.from("productos").insert([datos]));
   }
 
-  guardarEnStorage();
-  renderizarLista();
+  if (error) {
+    alert("Error al guardar: " + error.message);
+    return;
+  }
+
   limpiarFormulario();
+  await cargarProductosAdmin();
+}*/
+async function guardarProducto(e) {
+  e.preventDefault();
+  const id = document.getElementById("prod-id").value;
+  const fileInput = document.getElementById("prod-imagen-file");
+  const file = fileInput.files[0];
+  let imagenUrl = document.getElementById("prod-imagen").value.trim();
+
+  if (!file && !imagenUrl) {
+    alert("Subí una foto o pegá una URL de imagen.");
+    return;
+  }
+
+  const btnGuardar = document.getElementById("btn-guardar");
+  btnGuardar.disabled = true;
+  btnGuardar.textContent = "Guardando...";
+
+  try {
+    // Si el usuario eligió una foto, la subimos a Supabase Storage
+    if (file) {
+      const ext = file.name.split(".").pop();
+      const nombreArchivo = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error: uploadError } = await sb.storage
+        .from("productos-fotos")
+        .upload(nombreArchivo, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = sb.storage
+        .from("productos-fotos")
+        .getPublicUrl(nombreArchivo);
+
+      imagenUrl = urlData.publicUrl;
+    }
+
+    const datos = {
+      nombre: document.getElementById("prod-nombre").value.trim(),
+      categoria: document.getElementById("prod-categoria").value.trim(),
+      precio: Number(document.getElementById("prod-precio").value),
+      stock: Number(document.getElementById("prod-stock").value),
+      estado: document.getElementById("prod-estado").value,
+      dimensiones: document.getElementById("prod-dimensiones").value.trim(),
+      cuidados: document.getElementById("prod-cuidados").value.trim(),
+      imagen: imagenUrl,
+    };
+
+    let error;
+    if (id) {
+      ({ error } = await sb.from("productos").update(datos).eq("id", id));
+    } else {
+      ({ error } = await sb.from("productos").insert([datos]));
+    }
+
+    if (error) throw error;
+
+    limpiarFormulario();
+    await cargarProductosAdmin();
+  } catch (err) {
+    alert("Error al guardar: " + err.message);
+  } finally {
+    btnGuardar.disabled = false;
+    btnGuardar.textContent = document.getElementById("prod-id").value
+      ? "Actualizar pieza"
+      : "Guardar pieza";
+  }
 }
 
 function editarProducto(id) {
-  const p = productosAdmin.find((item) => item.id === id);
+  const p = productosAdmin.find((item) => String(item.id) === String(id));
   if (!p) return;
 
   document.getElementById("prod-id").value = p.id;
@@ -108,14 +202,17 @@ function editarProducto(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function eliminarProducto(id) {
-  const p = productosAdmin.find((item) => item.id === id);
+async function eliminarProducto(id) {
+  const p = productosAdmin.find((item) => String(item.id) === String(id));
   if (!p) return;
   if (!confirm(`¿Seguro que querés borrar "${p.nombre}"?`)) return;
 
-  productosAdmin = productosAdmin.filter((item) => item.id !== id);
-  guardarEnStorage();
-  renderizarLista();
+  const { error } = await sb.from("productos").delete().eq("id", id);
+  if (error) {
+    alert("Error al borrar: " + error.message);
+    return;
+  }
+  await cargarProductosAdmin();
 }
 
 function limpiarFormulario() {
@@ -124,30 +221,25 @@ function limpiarFormulario() {
   document.getElementById("form-titulo").textContent = "Nueva pieza";
   document.getElementById("btn-guardar").textContent = "Guardar pieza";
   document.getElementById("btn-cancelar-edicion").classList.add("oculto");
-}
-
-function exportarJSON() {
-  const blob = new Blob([JSON.stringify(productosAdmin, null, 2)], {
-    type: "application/json",
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "productos.json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-async function restaurarIniciales() {
-  if (!confirm("Esto borra tus cambios locales y vuelve a cargar data/productos.json. ¿Seguir?")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  await inicializarAdmin();
+  document.getElementById("prod-imagen-file").value = "";
+  document.getElementById("preview-wrapper").classList.add("oculto");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  inicializarAdmin();
+  verificarSesion();
+  document.getElementById("form-login").addEventListener("submit", iniciarSesion);
+  document.getElementById("btn-logout").addEventListener("click", cerrarSesion);
   document.getElementById("form-producto").addEventListener("submit", guardarProducto);
   document.getElementById("btn-cancelar-edicion").addEventListener("click", limpiarFormulario);
-  document.getElementById("btn-exportar").addEventListener("click", exportarJSON);
-  document.getElementById("btn-restaurar").addEventListener("click", restaurarIniciales);
+  document.getElementById("prod-imagen-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const wrapper = document.getElementById("preview-wrapper");
+    const preview = document.getElementById("prod-preview");
+    if (file) {
+      preview.src = URL.createObjectURL(file);
+      wrapper.classList.remove("oculto");
+    } else {
+      wrapper.classList.add("oculto");
+    }
+  });
 });

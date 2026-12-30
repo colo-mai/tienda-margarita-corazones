@@ -9,12 +9,22 @@ async function cargarDetalleProducto() {
   }
 
   try {
-    const guardados = localStorage.getItem("productos_margarita");
+    /*const guardados = localStorage.getItem("productos_margarita");
     const productos = guardados
     ? JSON.parse(guardados)
     : await (await fetch("data/productos.json")).json();
     const p = productos.find((item) => item.id === id);
     if (!p) {
+      contenedor.innerHTML = `<p>No encontramos esa pieza. <a href="index.html">Volver al catálogo</a>.</p>`;
+      return;
+    }*/
+   const { data: p, error } = await sb
+      .from("productos")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error || !p) {
       contenedor.innerHTML = `<p>No encontramos esa pieza. <a href="index.html">Volver al catálogo</a>.</p>`;
       return;
     }

@@ -20,86 +20,128 @@
   </header>
 
   <main class="container admin-page">
-    <div class="admin-header">
-      <div>
-        <h1>Panel de piezas</h1>
-        <p>Cargá, editá o pausá los productos del catálogo.</p>
-      </div>
-      <div class="admin-acciones-top">
-        <button id="btn-exportar" class="btn-secundario-inline">Descargar JSON</button>
-        <button id="btn-restaurar" class="btn-secundario-inline">Restaurar iniciales</button>
-      </div>
-    </div>
-
-    <div class="admin-grid">
-      <!-- Formulario -->
-      <section class="admin-card">
-        <h2 id="form-titulo">Nueva pieza</h2>
-        <form id="form-producto" class="admin-form">
-          <input type="hidden" id="prod-id" />
-
-          <div class="campo">
-            <label for="prod-nombre">Nombre</label>
-            <input type="text" id="prod-nombre" placeholder="Ej: Bowl Sandía" required />
-          </div>
-
-          <div class="campo-doble">
-            <div class="campo">
-              <label for="prod-categoria">Categoría</label>
-              <input type="text" id="prod-categoria" placeholder="Ej: Bowls, Tazas..." required />
-            </div>
-            <div class="campo">
-              <label for="prod-precio">Precio ($)</label>
-              <input type="number" id="prod-precio" min="0" required />
-            </div>
-          </div>
-
-          <div class="campo-doble">
-            <div class="campo">
-              <label for="prod-stock">Stock</label>
-              <input type="number" id="prod-stock" min="0" value="1" required />
-            </div>
-            <div class="campo">
-              <label for="prod-estado">Estado</label>
-              <select id="prod-estado">
-                <option value="disponible">Disponible</option>
-                <option value="a_pedido">A pedido</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="campo">
-            <label for="prod-dimensiones">Dimensiones</label>
-            <input type="text" id="prod-dimensiones" placeholder="Ej: 18 cm diámetro x 7 cm alto" required />
-          </div>
-
-          <div class="campo">
-            <label for="prod-cuidados">Cuidados</label>
-            <textarea id="prod-cuidados" rows="2" placeholder="Ej: Apto microondas. Lavar a mano."></textarea>
-          </div>
-
-          <div class="campo">
-            <label for="prod-imagen">URL de la imagen</label>
-            <input type="url" id="prod-imagen" placeholder="https://..." required />
-          </div>
-
-          <div class="form-botones">
-            <button type="submit" id="btn-guardar" class="btn-primario">Guardar pieza</button>
-            <button type="button" id="btn-cancelar-edicion" class="btn-secundario oculto">Cancelar edición</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Lista de productos -->
-      <section class="admin-card">
-        <h2>Catálogo actual (<span id="admin-cantidad">0</span>)</h2>
-        <div id="admin-lista" class="admin-lista">
-          <!-- Se genera desde JS -->
+    <!-- Login (visible cuando NO hay sesión) -->
+    <section id="login-card" class="admin-card" style="max-width: 400px; margin: 3rem auto;">
+      <h1>Acceso al taller</h1>
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.9rem;">
+        Iniciá sesión para gestionar el catálogo de Margarita Corazones.
+      </p>
+      <form id="form-login" class="admin-form">
+        <div class="campo">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required />
         </div>
-      </section>
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <p id="login-error" style="color: #b42318; font-size: 0.85rem;"></p>
+        <button type="submit" class="btn-primario">Entrar al panel</button>
+      </form>
+    </section>
+
+    <!-- Panel protegido (visible solo CON sesión iniciada) -->
+    <div id="admin-contenido" class="oculto">
+      <div class="admin-header">
+        <div>
+          <h1>Panel de piezas</h1>
+          <p>Los cambios se publican al instante para todos los clientes.</p>
+        </div>
+        <div class="admin-acciones-top">
+          <button id="btn-exportar" type="button" class="btn-secundario-inline">Descargar JSON</button>
+          <button id="btn-restaurar" type="button" class="btn-secundario-inline">Restaurar iniciales</button>
+          <button id="btn-logout" type="button" class="btn-secundario-inline">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Formulario -->
+        <section class="admin-card">
+          <h2 id="form-titulo">Nueva pieza</h2>
+          <form id="form-producto" class="admin-form">
+            <input type="hidden" id="prod-id" />
+
+            <div class="campo">
+              <label for="prod-nombre">Nombre</label>
+              <input type="text" id="prod-nombre" placeholder="Ej: Bowl Sandía" required />
+            </div>
+
+            <div class="campo-doble">
+              <div class="campo">
+                <label for="prod-categoria">Categoría</label>
+                <input type="text" id="prod-categoria" placeholder="Ej: Bowls, Tazas..." required />
+              </div>
+              <div class="campo">
+                <label for="prod-precio">Precio ($)</label>
+                <input type="number" id="prod-precio" min="0" required />
+              </div>
+            </div>
+
+            <div class="campo-doble">
+              <div class="campo">
+                <label for="prod-stock">Stock</label>
+                <input type="number" id="prod-stock" min="0" value="1" required />
+              </div>
+              <div class="campo">
+                <label for="prod-estado">Estado</label>
+                <select id="prod-estado">
+                  <option value="disponible">Disponible</option>
+                  <option value="a_pedido">A pedido</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="prod-dimensiones">Dimensiones</label>
+              <input type="text" id="prod-dimensiones" placeholder="Ej: 18 cm diámetro x 7 cm alto" required />
+            </div>
+
+            <div class="campo">
+              <label for="prod-cuidados">Cuidados</label>
+              <textarea id="prod-cuidados" rows="2" placeholder="Ej: Apto microondas. Lavar a mano."></textarea>
+            </div>
+
+            <!--<div class="campo">
+              <label for="prod-imagen">URL de la imagen</label>
+              <input type="url" id="prod-imagen" placeholder="https://..." required />
+            </div>-->
+            <div class="campo">
+              <label for="prod-imagen-file">Subir foto desde tu dispositivo</label>
+              <input type="file" id="prod-imagen-file" accept="image/*" />
+              <small style="color: var(--text-muted); font-size: 0.8rem;">
+                O pegá una URL abajo (si elegís un archivo, se usa el archivo).
+              </small>
+            </div>
+
+            <div class="campo">
+              <label for="prod-imagen">URL de la imagen</label>
+              <input type="url" id="prod-imagen" placeholder="https://..." />
+            </div>
+
+            <div id="preview-wrapper" class="oculto" style="margin-top: 0.25rem;">
+              <img id="prod-preview" src="" alt="Vista previa" style="max-width: 140px; border-radius: 8px; border: 1px solid #ddd;" />
+            </div>
+
+            <div class="form-botones">
+              <button type="submit" id="btn-guardar" class="btn-primario">Guardar pieza</button>
+              <button type="button" id="btn-cancelar-edicion" class="btn-secundario oculto">Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Lista de productos -->
+        <section class="admin-card">
+          <h2>Catálogo actual (<span id="admin-cantidad">0</span>)</h2>
+          <div id="admin-lista" class="admin-lista">
+            <!-- Se genera desde JS -->
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
