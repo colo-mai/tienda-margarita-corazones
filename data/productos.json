@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1",
+    "nombre": "Bowl Sandía",
+    "categoria": "Bowls",
+    "precio": 18500,
+    "stock": 2,
+    "dimensiones": "18 cm diámetro x 7 cm alto",
+    "cuidados": "Apto microondas. Lavar a mano para cuidar el esmalte.",
+    "estado": "disponible",
+    "imagen": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "2",
+    "nombre": "Taza Orgánica Arena",
+    "categoria": "Tazas",
+    "precio": 12000,
+    "stock": 5,
+    "dimensiones": "9 cm alto x 8 cm diámetro (280 ml)",
+    "cuidados": "Apto microondas y lavavajillas.",
+    "estado": "disponible",
+    "imagen": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "3",
+    "nombre": "Plato Postre Borde Crudo",
+    "categoria": "Platos",
+    "precio": 14000,
+    "stock": 1,
+    "dimensiones": "20 cm diámetro",
+    "cuidados": "Pieza única. Lavar con esponja suave.",
+    "estado": "disponible",
+    "imagen": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "4",
+    "nombre": "Colgante Botánico",
+    "categoria": "Decoración",
+    "precio": 8500,
+    "stock": 3,
+    "dimensiones": "12 cm largo x 6 cm ancho",
+    "cuidados": "Solo para interior o galería techada.",
+    "estado": "disponible",
+    "imagen": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "5",
+    "nombre": "Bowl Búho",
+    "categoria": "Bowls",
+    "precio": 16000,
+    "stock": 4,
+    "dimensiones": "14 cm diámetro x 6 cm alto",
+    "cuidados": "Apto para alimentos y microondas.",
+    "estado": "disponible",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDbvfcO1c3MU-p6pykuwrKtJVB992L32W918A_ZurfLQ&s"
+  },
+  {
+    "id": "6",
+    "nombre": "Juego x2 Tazas Café",
+    "categoria": "Tazas",
+    "precio": 22000,
+    "stock": 1,
+    "dimensiones": "6 cm alto (110 ml c/u)",
+    "cuidados": "Ideal espresso. Hecho a mano.",
+    "estado": "disponible",
+    "imagen": "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=600&q=80"
+  }
+]

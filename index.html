@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="https://i.pinimg.com/736x/70/28/24/702824a2109aab10e10cf486cdcdcf32.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margarita Corazones Ceramica — Tienda Online</title>
+  <!-- Tipografías limpias y cálidas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">Margarita Corazones</a>
+      <button id="btn-abrir-carrito" class="btn-carrito" aria-label="Abrir carrito">
+        Carrito (<span id="contador-carrito">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Portada breve -->
+  <section class="hero">
+    <div class="container">
+      <h1>Piezas hechas a mano</h1>
+      <p>Taller de cerámica utilitaria y decorativa en series pequeñas. Cada pieza tiene sus propias marcas y variaciones de esmalte.</p>
+    </div>
+  </section>
+
+  <!-- Catálogo y Filtros -->
+  <main class="container">
+    <div class="barra-herramientas">
+      <input
+        type="search"
+        id="buscador"
+        class="input-buscador"
+        placeholder="Buscar pieza (ej: taza, bowl, plato...)"
+        aria-label="Buscar productos"
+      />
+      <select id="ordenar" class="select-ordenar" aria-label="Ordenar productos">
+        <option value="destacados">Orden: Destacados</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+      </select>
+    </div>
+
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría">
+      <!-- Los botones se generan desde JS -->
+    </div>
+
+    <div id="grilla-productos" class="grilla">
+      <!-- Las tarjetas se generan desde JS -->
+    </div>
+  
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría">
+      <!-- Los botones se generan desde JS -->
+    </div>
+
+    <div id="grilla-productos" class="grilla">
+      <!-- Las tarjetas se generan desde JS -->
+    </div>
+  </main>
+
+  <!-- Fondo oscuro al abrir el carrito -->
+  <div id="overlay" class="overlay oculto"></div>
+
+  <!-- Panel lateral del Carrito -->
+  <aside id="panel-carrito" class="panel-carrito oculto" aria-label="Tu carrito">
+    <div class="carrito-header">
+      <h2>Tu pedido</h2>
+      <button id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div id="lista-carrito" class="carrito-lista">
+      <!-- Ítems agregados -->
+    </div>
+
+    <div class="carrito-footer">
+      <div class="carrito-total">
+        <span>Total:</span>
+        <strong id="total-carrito">$0</strong>
+      </div>
+      <div class="carrito-cliente">
+        <input
+          type="text"
+          id="cliente-nombre"
+          placeholder="Tu nombre (opcional)"
+          aria-label="Tu nombre"
+        />
+        <select id="cliente-entrega" aria-label="Forma de entrega">
+          <option value="Retiro en el taller">Retiro en el taller</option>
+          <option value="Envío a coordinar">Envío a coordinar</option>
+        </select>
+      </div>
+      <button id="btn-whatsapp" class="btn-primario btn-whatsapp">
+        Enviar pedido por WhatsApp
+      </button>
+      <button id="btn-vaciar" class="btn-secundario">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+<!-- Modal de detalle de producto -->
+  <div id="modal-producto" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-contenido">
+      <button id="btn-cerrar-modal" class="btn-cerrar modal-cerrar" aria-label="Cerrar detalle">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-img-wrap">
+          <img id="modal-img" src="" alt="" />
+        </div>
+
+        <div class="modal-info">
+          <span id="modal-categoria" class="tarjeta-cat"></span>
+          <h2 id="modal-titulo"></h2>
+          <p id="modal-precio" class="modal-precio"></p>
+          <span id="modal-stock" class="modal-stock"></span>
+
+          <div class="modal-detalles">
+            <p><strong>Dimensiones:</strong> <span id="modal-dimensiones"></span></p>
+            <p><strong>Cuidados:</strong> <span id="modal-cuidados"></span></p>
+          </div>
+
+          <button id="btn-modal-agregar" class="btn-primario">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Taller de Cerámica — Hecho a mano con dedicación.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/carrito.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>

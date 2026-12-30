@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="https://i.pinimg.com/736x/70/28/24/702824a2109aab10e10cf486cdcdcf32.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Margarita Corazones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">Margarita Corazones</a>
+      <a href="index.html" class="btn-volver-header">← Ver tienda</a>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+    <div class="admin-header">
+      <div>
+        <h1>Panel de piezas</h1>
+        <p>Cargá, editá o pausá los productos del catálogo.</p>
+      </div>
+      <div class="admin-acciones-top">
+        <button id="btn-exportar" class="btn-secundario-inline">Descargar JSON</button>
+        <button id="btn-restaurar" class="btn-secundario-inline">Restaurar iniciales</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Formulario -->
+      <section class="admin-card">
+        <h2 id="form-titulo">Nueva pieza</h2>
+        <form id="form-producto" class="admin-form">
+          <input type="hidden" id="prod-id" />
+
+          <div class="campo">
+            <label for="prod-nombre">Nombre</label>
+            <input type="text" id="prod-nombre" placeholder="Ej: Bowl Sandía" required />
+          </div>
+
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="prod-categoria">Categoría</label>
+              <input type="text" id="prod-categoria" placeholder="Ej: Bowls, Tazas..." required />
+            </div>
+            <div class="campo">
+              <label for="prod-precio">Precio ($)</label>
+              <input type="number" id="prod-precio" min="0" required />
+            </div>
+          </div>
+
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="prod-stock">Stock</label>
+              <input type="number" id="prod-stock" min="0" value="1" required />
+            </div>
+            <div class="campo">
+              <label for="prod-estado">Estado</label>
+              <select id="prod-estado">
+                <option value="disponible">Disponible</option>
+                <option value="a_pedido">A pedido</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="prod-dimensiones">Dimensiones</label>
+            <input type="text" id="prod-dimensiones" placeholder="Ej: 18 cm diámetro x 7 cm alto" required />
+          </div>
+
+          <div class="campo">
+            <label for="prod-cuidados">Cuidados</label>
+            <textarea id="prod-cuidados" rows="2" placeholder="Ej: Apto microondas. Lavar a mano."></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="prod-imagen">URL de la imagen</label>
+            <input type="url" id="prod-imagen" placeholder="https://..." required />
+          </div>
+
+          <div class="form-botones">
+            <button type="submit" id="btn-guardar" class="btn-primario">Guardar pieza</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn-secundario oculto">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista de productos -->
+      <section class="admin-card">
+        <h2>Catálogo actual (<span id="admin-cantidad">0</span>)</h2>
+        <div id="admin-lista" class="admin-lista">
+          <!-- Se genera desde JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

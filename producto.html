@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="https://i.pinimg.com/736x/70/28/24/702824a2109aab10e10cf486cdcdcf32.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del producto — Margarita Corazones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">Margarita Corazones</a>
+      <button id="btn-abrir-carrito" class="btn-carrito" aria-label="Abrir carrito">
+        Carrito (<span id="contador-carrito">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container detalle-page">
+    <a href="index.html" class="btn-volver">← Volver al catálogo</a>
+
+    <div id="detalle-producto" class="detalle-grid">
+      <p>Cargando pieza...</p>
+    </div>
+  </main>
+
+  <!-- Fondo oscuro y panel lateral del carrito (igual que en index.html) -->
+  <div id="overlay" class="overlay oculto"></div>
+
+  <aside id="panel-carrito" class="panel-carrito oculto" aria-label="Tu carrito">
+    <div class="carrito-header">
+      <h2>Tu pedido</h2>
+      <button id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div id="lista-carrito" class="carrito-lista"></div>
+    <div class="carrito-footer">
+      <div class="carrito-total">
+        <span>Total:</span>
+        <strong id="total-carrito">$0</strong>
+      </div>
+      <div class="carrito-cliente">
+        <input
+          type="text"
+          id="cliente-nombre"
+          placeholder="Tu nombre (opcional)"
+          aria-label="Tu nombre"
+        />
+        <select id="cliente-entrega" aria-label="Forma de entrega">
+          <option value="Retiro en el taller">Retiro en el taller</option>
+          <option value="Envío a coordinar">Envío a coordinar</option>
+        </select>
+      </div>
+      <button id="btn-whatsapp" class="btn-primario btn-whatsapp">
+        Enviar pedido por WhatsApp
+      </button>
+      <button id="btn-vaciar" class="btn-secundario">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Taller de Cerámica — Hecho a mano con dedicación.</p>
+    </div>
+  </footer>
+
+  <script src="js/carrito.js"></script>
+  <script src="js/detalle.js"></script>
+</body>
+</html>
