@@ -14,7 +14,7 @@ function guardarCarrito() {
 }
 
 function agregarAlCarrito(producto) {
-  const existente = carrito.find((item) => item.id === producto.id);
+  const existente = carrito.find((item) => String(item.id) === String(producto.id));
 
   if (existente) {
     if (producto.stock > 0 && existente.cantidad >= producto.stock) {
@@ -39,12 +39,12 @@ function agregarAlCarrito(producto) {
 }
 
 function cambiarCantidad(id, delta) {
-  const item = carrito.find((i) => i.id === id);
+  const item = carrito.find((i) => String(i.id) === String(id));
   if (!item) return;
 
   const nuevaCantidad = item.cantidad + delta;
   if (nuevaCantidad <= 0) {
-    carrito = carrito.filter((i) => i.id !== id);
+    carrito = carrito.filter((i) => String(i.id) !== String(id));
   } else if (item.stock > 0 && nuevaCantidad > item.stock) {
     alert("No hay más stock disponible de esta pieza.");
     return;

@@ -85,36 +85,7 @@ function renderizarLista() {
     .join("");
 }
 
-/*async function guardarProducto(e) {
-  e.preventDefault();
-  const id = document.getElementById("prod-id").value;
 
-  const datos = {
-    nombre: document.getElementById("prod-nombre").value.trim(),
-    categoria: document.getElementById("prod-categoria").value.trim(),
-    precio: Number(document.getElementById("prod-precio").value),
-    stock: Number(document.getElementById("prod-stock").value),
-    estado: document.getElementById("prod-estado").value,
-    dimensiones: document.getElementById("prod-dimensiones").value.trim(),
-    cuidados: document.getElementById("prod-cuidados").value.trim(),
-    imagen: document.getElementById("prod-imagen").value.trim(),
-  };
-
-  let error;
-  if (id) {
-    ({ error } = await sb.from("productos").update(datos).eq("id", id));
-  } else {
-    ({ error } = await sb.from("productos").insert([datos]));
-  }
-
-  if (error) {
-    alert("Error al guardar: " + error.message);
-    return;
-  }
-
-  limpiarFormulario();
-  await cargarProductosAdmin();
-}*/
 async function guardarProducto(e) {
   e.preventDefault();
   const id = document.getElementById("prod-id").value;
@@ -134,12 +105,18 @@ async function guardarProducto(e) {
   try {
     // Si el usuario eligió una foto, la subimos a Supabase Storage
     if (file) {
-      const ext = file.name.split(".").pop();
+      const partes = file.name.split(".");
+      const rawExt = partes.length > 1 ? partes.pop().toLowerCase() : "jpg";
+      const ext = rawExt.replace(/[^a-z0-9]/g, "") || "jpg";
       const nombreArchivo = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
       const { error: uploadError } = await sb.storage
         .from("productos-fotos")
-        .upload(nombreArchivo, file);
+        .upload(nombreArchivo, file, {
+          contentType: file.type || "image/jpeg",
+          cacheControl: "3600",
+          upsert: false,
+        });
 
       if (uploadError) throw uploadError;
 
@@ -195,6 +172,12 @@ function editarProducto(id) {
   document.getElementById("prod-dimensiones").value = p.dimensiones;
   document.getElementById("prod-cuidados").value = p.cuidados || "";
   document.getElementById("prod-imagen").value = p.imagen;
+  const preview = document.getElementById("prod-preview");
+  const wrapper = document.getElementById("preview-wrapper");
+  if (p.imagen && preview && wrapper) {
+    preview.src = p.imagen;
+    wrapper.classList.remove("oculto");
+  }
 
   document.getElementById("form-titulo").textContent = "Editar pieza";
   document.getElementById("btn-guardar").textContent = "Actualizar pieza";

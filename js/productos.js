@@ -129,10 +129,9 @@ function renderizarProductos() {
 
 
 function agregarPorId(id) {
-  const producto = todosLosProductos.find((p) => string(p.id) === string(id));
-  if (producto) {
-    agregarAlCarrito(producto);
-  }
+  const producto = todosLosProductos.find((p) => String(p.id) === String(id));
+  if (!producto) return;
+  agregarAlCarrito(producto);
 }
 
 
